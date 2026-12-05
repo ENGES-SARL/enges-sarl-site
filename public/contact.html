@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Contact — ENGES SARL, Douala</title>
+<meta name="description" content="Demandez une étude à ENGES SARL : électricité, solaire et backup, climatisation, sécurité, forage, architecture ou bâtiment. Téléphone, WhatsApp, e-mail.">
+<link rel="canonical" href="https://www.enges-sarl.com/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CM">
+<meta property="og:site_name" content="ENGES SARL">
+<meta property="og:title" content="Contact — ENGES SARL, Douala">
+<meta property="og:description" content="Demandez une étude à ENGES SARL : électricité, solaire et backup, climatisation, sécurité, forage, architecture ou bâtiment. Téléphone, WhatsApp, e-mail.">
+<meta property="og:url" content="https://www.enges-sarl.com/contact.html">
+<meta property="og:image" content="https://www.enges-sarl.com/assets/img/icon-512.png">
+<meta name="theme-color" content="#5248fa">
+<link rel="icon" href="/assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/sora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=e6fbdc4d9d">
+<script src="/assets/js/site.js?v=e6fbdc4d9d" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="ENGES SARL, accueil">
+      <img src="/assets/img/logo-mark-240.webp" width="240" height="113" alt="">
+      <span>ENGES SARL</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="/services.html">Services</a>
+      <a href="/realisations.html">Réalisations</a>
+      <a href="/entreprise.html">L'entreprise</a>
+      <a href="/contact.html" aria-current="page">Contact</a>
+      <a class="btn" href="/contact.html">Demander une étude</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+<header class="page-head">
+  <div class="wrap">
+    <h1>Demander une étude</h1>
+    <p class="lead">Décrivez votre besoin. Le message s'ouvre dans WhatsApp ou dans votre messagerie, prêt à être envoyé.</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap contact">
+    <form class="form" id="contact-form" action="#" method="post" novalidate data-wa="237694094574" data-mail="contact@enges-sarl.com">
+      <div class="row">
+        <div class="field">
+          <label for="nom">Nom</label>
+          <input id="nom" name="nom" type="text" autocomplete="name" maxlength="80" required aria-describedby="err-nom">
+          <p class="err" id="err-nom" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="tel">Téléphone</label>
+          <input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required aria-describedby="err-tel">
+          <p class="err" id="err-tel" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="service">Type de projet</label>
+          <select id="service" name="service" required aria-describedby="err-service">
+            <option value="">Choisir…</option>
+            <option>Énergie solaire ou backup</option>
+            <option>Électricité</option>
+            <option>Froid et climatisation</option>
+            <option>Sécurité électronique</option>
+            <option>Architecture et plans</option>
+            <option>Travaux de bâtiment</option>
+            <option>Forage d'eau</option>
+            <option>Informatique</option>
+            <option>Plusieurs de ces métiers</option>
+          </select>
+          <p class="err" id="err-service" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="lieu">Lieu du projet <span class="hint">(facultatif)</span></label>
+          <input id="lieu" name="lieu" type="text" maxlength="80" placeholder="Quartier, ville" aria-describedby="err-lieu">
+          <p class="err" id="err-lieu" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="message">Votre besoin</label>
+        <textarea id="message" name="message" maxlength="1500" required aria-describedby="err-message" placeholder="Exemple : maison de 4 chambres, 3 climatiseurs, coupures fréquentes le soir, je veux tenir 8 heures."></textarea>
+        <p class="err" id="err-message" aria-live="polite"></p>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="site">Ne pas remplir</label>
+        <input id="site" name="site" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="form-actions">
+        <button class="btn" type="submit">Envoyer sur WhatsApp</button>
+        <button class="btn btn-ghost" type="button" id="send-mail">Envoyer par e-mail</button>
+      </div>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      <noscript><p>Le formulaire nécessite JavaScript. Écrivez-nous directement à <a href="mailto:contact@enges-sarl.com">contact@enges-sarl.com</a> ou appelez le 694 09 45 74.</p></noscript>
+    </form>
+
+    <aside class="card">
+      <h2>Nous joindre directement</h2>
+      <dl>
+        <dt>Téléphone et WhatsApp</dt>
+        <dd><a href="tel:+237694094574">+237 694 09 45 74</a></dd>
+        <dt>Téléphone</dt>
+        <dd><a href="tel:+237682759347">+237 682 75 93 47</a></dd>
+        <dt>E-mail</dt>
+        <dd><a href="mailto:contact@enges-sarl.com">contact@enges-sarl.com</a></dd>
+        <dt>Siège</dt>
+        <dd>Rue Françoise Foning, Douala<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Rue+Fran%C3%A7oise+Foning+Douala" target="_blank" rel="noopener noreferrer">Voir sur la carte</a></dd>
+      </dl>
+      <p class="hint">Les informations saisies dans le formulaire ne sont ni enregistrées ni transmises par ce site : elles partent uniquement dans le message que vous envoyez.</p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="/assets/img/logo-enges-480.webp" width="480" height="272" alt="ENGES SARL — Construire, connecter, durer">
+        <p>Bureau d'étude et entreprise de réalisation : énergie, électricité, climatisation, sécurité, forages et bâtiment.</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="/services.html#solaire">Solaire et backup</a></li>
+          <li><a href="/services.html#electricite">Électricité</a></li>
+          <li><a href="/services.html#climatisation">Froid et climatisation</a></li>
+          <li><a href="/services.html#securite">Sécurité électronique</a></li>
+          <li><a href="/services.html#architecture">Architecture 2D/3D</a></li>
+          <li><a href="/services.html#batiment">Bâtiment tout corps d'état</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="tel:+237694094574">+237 694 09 45 74</a></li>
+          <li><a href="tel:+237682759347">+237 682 75 93 47</a></li>
+          <li><a href="mailto:contact@enges-sarl.com">contact@enges-sarl.com</a></li>
+          <li>Rue Françoise Foning, Douala</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Entreprise</h2>
+        <ul>
+          <li><a href="/entreprise.html">Qui sommes-nous</a></li>
+          <li><a href="/realisations.html">Réalisations</a></li>
+          <li><a href="/mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© ENGES SARL — RCCM RC/DLA/2020/B/2556 — NIU M052014438835Y</span>
+      <span>Construire · Connecter · Durer</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

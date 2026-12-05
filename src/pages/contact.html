@@ -1,0 +1,84 @@
+<!--
+title: Contact — ENGES SARL, Douala
+description: Demandez une étude à ENGES SARL : électricité, solaire et backup, climatisation, sécurité, forage, architecture ou bâtiment. Téléphone, WhatsApp, e-mail.
+nav: contact
+path: contact.html
+-->
+<header class="page-head">
+  <div class="wrap">
+    <h1>Demander une étude</h1>
+    <p class="lead">Décrivez votre besoin. Le message s'ouvre dans WhatsApp ou dans votre messagerie, prêt à être envoyé.</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap contact">
+    <form class="form" id="contact-form" action="#" method="post" novalidate data-wa="237694094574" data-mail="contact@enges-sarl.com">
+      <div class="row">
+        <div class="field">
+          <label for="nom">Nom</label>
+          <input id="nom" name="nom" type="text" autocomplete="name" maxlength="80" required aria-describedby="err-nom">
+          <p class="err" id="err-nom" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="tel">Téléphone</label>
+          <input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required aria-describedby="err-tel">
+          <p class="err" id="err-tel" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="service">Type de projet</label>
+          <select id="service" name="service" required aria-describedby="err-service">
+            <option value="">Choisir…</option>
+            <option>Énergie solaire ou backup</option>
+            <option>Électricité</option>
+            <option>Froid et climatisation</option>
+            <option>Sécurité électronique</option>
+            <option>Architecture et plans</option>
+            <option>Travaux de bâtiment</option>
+            <option>Forage d'eau</option>
+            <option>Informatique</option>
+            <option>Plusieurs de ces métiers</option>
+          </select>
+          <p class="err" id="err-service" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="lieu">Lieu du projet <span class="hint">(facultatif)</span></label>
+          <input id="lieu" name="lieu" type="text" maxlength="80" placeholder="Quartier, ville" aria-describedby="err-lieu">
+          <p class="err" id="err-lieu" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="message">Votre besoin</label>
+        <textarea id="message" name="message" maxlength="1500" required aria-describedby="err-message" placeholder="Exemple : maison de 4 chambres, 3 climatiseurs, coupures fréquentes le soir, je veux tenir 8 heures."></textarea>
+        <p class="err" id="err-message" aria-live="polite"></p>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="site">Ne pas remplir</label>
+        <input id="site" name="site" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="form-actions">
+        <button class="btn" type="submit">Envoyer sur WhatsApp</button>
+        <button class="btn btn-ghost" type="button" id="send-mail">Envoyer par e-mail</button>
+      </div>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      <noscript><p>Le formulaire nécessite JavaScript. Écrivez-nous directement à <a href="mailto:contact@enges-sarl.com">contact@enges-sarl.com</a> ou appelez le 694 09 45 74.</p></noscript>
+    </form>
+
+    <aside class="card">
+      <h2>Nous joindre directement</h2>
+      <dl>
+        <dt>Téléphone et WhatsApp</dt>
+        <dd><a href="tel:+237694094574">+237 694 09 45 74</a></dd>
+        <dt>Téléphone</dt>
+        <dd><a href="tel:+237682759347">+237 682 75 93 47</a></dd>
+        <dt>E-mail</dt>
+        <dd><a href="mailto:contact@enges-sarl.com">contact@enges-sarl.com</a></dd>
+        <dt>Siège</dt>
+        <dd>Rue Françoise Foning, Douala<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Rue+Fran%C3%A7oise+Foning+Douala" target="_blank" rel="noopener noreferrer">Voir sur la carte</a></dd>
+      </dl>
+      <p class="hint">Les informations saisies dans le formulaire ne sont ni enregistrées ni transmises par ce site : elles partent uniquement dans le message que vous envoyez.</p>
+    </aside>
+  </div>
+</section>

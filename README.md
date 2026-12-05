@@ -25,7 +25,7 @@ ressources/          logo original et versions détourées
 
 ## Mettre en ligne
 
-Adresse actuelle : https://joelcedricsimo-cloud.github.io/enges-sarl-site/
+Adresse actuelle : https://enges-sarl.github.io/enges-sarl-site/
 
 Les liens du site sont relatifs : il fonctionne aussi bien dans un sous-dossier (GitHub Pages) qu'à la racine d'un domaine.
 

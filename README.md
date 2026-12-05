@@ -25,6 +25,10 @@ ressources/          logo original et versions détourées
 
 ## Mettre en ligne
 
+Adresse actuelle : https://joelcedricsimo-cloud.github.io/enges-sarl-site/
+
+Les liens du site sont relatifs : il fonctionne aussi bien dans un sous-dossier (GitHub Pages) qu'à la racine d'un domaine.
+
 Le dossier à publier est **`public/`**.
 
 | Hébergement | Réglage | En-têtes de sécurité |
@@ -32,7 +36,7 @@ Le dossier à publier est **`public/`**.
 | Cloudflare Pages (gratuit, recommandé) | Dossier de sortie : `public`, commande de build : `python3 outils/build.py` | appliqués via `public/_headers` |
 | Netlify (gratuit) | Publish directory : `public` | appliqués via `public/_headers` |
 | Hébergement Apache (mutualisé, cPanel) | Envoyer le contenu de `public/` dans `public_html/` | appliqués via `public/.htaccess` |
-| GitHub Pages | Possible, mais les en-têtes HTTP ne sont pas configurables (la CSP passe par la balise meta) | partiels |
+| GitHub Pages (en place) | Publication automatique par `.github/workflows/pages.yml` à chaque modification de `main` | partiels : la CSP passe par la balise meta, les autres en-têtes ne sont pas configurables |
 
 Après la mise en ligne : compléter l'hébergeur dans `src/pages/mentions-legales.html`, puis vérifier le score sur https://securityheaders.com et https://observatory.mozilla.org.
 

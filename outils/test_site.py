@@ -15,7 +15,8 @@ import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse, unquote
+import tempfile
+from urllib.parse import urljoin, urlparse, unquote
 
 from playwright.sync_api import sync_playwright
 
@@ -65,10 +66,14 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 def main():
-    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(PUB)))
+    # Servi sous un sous-dossier, comme sur GitHub Pages (utilisateur.github.io/enges-sarl-site/)
+    tmp = Path(tempfile.mkdtemp())
+    (tmp / "enges-sarl-site").symlink_to(PUB)
+    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(tmp)))
     port = server.server_address[1]
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    base = f"http://127.0.0.1:{port}"
+    root = f"http://127.0.0.1:{port}"
+    base = f"{root}/enges-sarl-site"
     SHOTS.mkdir(parents=True, exist_ok=True)
     pages = sorted(p.name for p in PUB.glob("*.html"))
     failures = []
@@ -91,6 +96,8 @@ def main():
                 page.on("request", lambda r, external=external: not r.url.startswith(base)
                         and not r.url.startswith("data:") and external.append(r.url))
                 resp = page.goto(f"{base}/{'' if name == 'index.html' else name}", wait_until="networkidle")
+                if name != "404.html" and page.evaluate("document.styleSheets.length") == 0:
+                    failures.append(f"[{label}] {name} : feuille de style non chargée")
                 expected = 404 if name == "404.html" else 200
                 if name == "404.html":
                     resp = page.goto(f"{base}/page-inexistante", wait_until="networkidle")
@@ -122,20 +129,23 @@ def main():
         for name in pages:
             if name == "404.html":
                 continue
-            page.goto(f"{base}/{name}")
+            page_url = f"{base}/{name}"
+            page.goto(page_url)
             for href in page.eval_on_selector_all("a[href]", "els => els.map(e => e.getAttribute('href'))"):
-                if href.startswith("/") or not re.match(r"^[a-z]+:", href):
-                    path = urlparse(href).path or "/" + name
-                    frag = urlparse(href).fragment
-                    key = (path, frag)
-                    if key in seen:
+                if href.startswith("/"):
+                    failures.append(f"chemin absolu {href} (depuis {name}) : cassé sur GitHub Pages")
+                    continue
+                if not re.match(r"^[a-z]+:", href):
+                    full = urljoin(page_url, href)
+                    path, frag = urlparse(full).path, urlparse(full).fragment
+                    if (path, frag) in seen:
                         continue
-                    seen.add(key)
-                    r = page.request.get(base + path)
+                    seen.add((path, frag))
+                    r = page.request.get(root + path)
                     if r.status != 200:
                         failures.append(f"lien cassé {href} (depuis {name}) : {r.status}")
                     if frag:
-                        target = path.lstrip("/") or "index.html"
+                        target = path.split("/enges-sarl-site/", 1)[1] or "index.html"
                         html_text = (PUB / target).read_text()
                         if f'id="{frag}"' not in html_text:
                             failures.append(f"ancre introuvable {href} (depuis {name})")
@@ -153,15 +163,15 @@ def main():
         mctx = browser.new_context(viewport={"width": 390, "height": 844})
         mp = mctx.new_page()
         mp.goto(base + "/")
-        if mp.is_visible("#nav a[href='/services.html']"):
+        if mp.is_visible("#nav a[href='services.html']"):
             failures.append("menu mobile : liens visibles avant ouverture")
         mp.click(".nav-toggle")
-        if not mp.is_visible("#nav a[href='/services.html']"):
+        if not mp.is_visible("#nav a[href='services.html']"):
             failures.append("menu mobile : ne s'ouvre pas")
         if mp.get_attribute(".nav-toggle", "aria-expanded") != "true":
             failures.append("menu mobile : aria-expanded non mis à jour")
         mp.keyboard.press("Escape")
-        if mp.is_visible("#nav a[href='/services.html']"):
+        if mp.is_visible("#nav a[href='services.html']"):
             failures.append("menu mobile : Échap ne referme pas")
         mp.screenshot(path=str(SHOTS / "mobile-menu.png"))
         mctx.close()
